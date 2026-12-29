@@ -218,6 +218,7 @@ pub fn start_live_mic(
     let sample_format = config.sample_format();
     let stream_cfg: cpal::StreamConfig = config.into();
 
+    let (startup_tx, startup_rx) = std::sync::mpsc::sync_channel(1);
     let handle = std::thread::spawn(move || {
         telemetry.running.store(true, Ordering::Relaxed);
         let stop_loop = stop_flag.clone();
@@ -283,20 +284,44 @@ pub fn start_live_mic(
             _ => Err(cpal::BuildStreamError::StreamConfigNotSupported),
         };
 
-        if let Ok(stream) = stream_res {
-            if stream.play().is_ok() {
-                while !stop_loop.load(Ordering::Relaxed) {
-                    std::thread::sleep(std::time::Duration::from_millis(50));
+        match stream_res {
+            Ok(stream) => match stream.play() {
+                Ok(()) => {
+                    let _ = startup_tx.send(Ok(()));
+                    while !stop_loop.load(Ordering::Relaxed) {
+                        std::thread::sleep(std::time::Duration::from_millis(50));
+                    }
                 }
+                Err(err) => {
+                    let _ = startup_tx.send(Err(format!(
+                        "Failed to start microphone stream: {err}"
+                    )));
+                }
+            },
+            Err(err) => {
+                let _ = startup_tx.send(Err(format!("Failed to create microphone stream: {err}")));
             }
         }
+
         telemetry.set_level(0.0);
         telemetry.set_bands([0.0; 8]);
         telemetry.speech_active.store(false, Ordering::Relaxed);
         telemetry.running.store(false, Ordering::Relaxed);
     });
 
-    Ok(handle)
+    match startup_rx.recv() {
+        Ok(Ok(())) => Ok(handle),
+        Ok(Err(err)) => {
+            let _ = handle.join();
+            Err(anyhow!(err))
+        }
+        Err(err) => {
+            let _ = handle.join();
+            Err(anyhow!(
+                "Microphone startup worker exited before the stream was ready: {err}"
+            ))
+        }
+    }
 }
 
 /// Converts 16 kHz mono f32 PCM to little-endian 16-bit PCM bytes (for Gemini Live & WAV STT).
