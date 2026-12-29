@@ -1,0 +1,34 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Compiled desktop binaries (distribute via GitHub Releases)
+/*.exe
+*.pdb
+
+# Local user data, DPAPI encrypted key vaults, SQLite memory & logs
+/.voice-os-data/
+*.dpapi
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.log
+.env
+.env.*
+
+# Upstream reference vendor clones
+/vendor/
+
+# Local Neural Voice runtime dependencies & downloaded ONNX weights
+# (Install via .\scripts\setup-neural.ps1)
+/neural/node_modules/
+/neural/*.onnx
+/neural/*.tar.bz2
+/neural/sherpa-onnx-streaming-zipformer-*/
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

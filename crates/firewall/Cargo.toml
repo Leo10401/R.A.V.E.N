@@ -1,0 +1,14 @@
+[package]
+name = "voice-os-firewall"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+voice-os-core = { path = "../core" }
+
+[dev-dependencies]
+uuid.workspace = true

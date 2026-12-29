@@ -1,0 +1,17 @@
+const {spawnSync}=require("node:child_process");
+const assert=require("node:assert/strict");
+const sherpa=require("sherpa-onnx-node");
+const {samples}=sherpa.readWave("sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/test_wavs/0.wav");
+const input=[];
+for(let i=0;i<samples.length;i+=1600) input.push(JSON.stringify({pcm:Array.from(samples.slice(i,i+1600)),clean:true}));
+input.push(JSON.stringify({finish:true,clean:true,identify:true}));
+const result=spawnSync(process.execPath,["voice.cjs"],{input:input.join("\n")+"\n",encoding:"utf8",timeout:90000});
+assert.equal(result.status,0,result.stderr);
+const lines=result.stdout.trim().split("\n").map(s=>JSON.parse(s));
+assert.equal(lines.length,input.length);
+const final=lines.pop();
+assert(lines.some(r=>r.text?.length));
+assert.equal(final.embedding.length,512);
+assert(final.embedding.every(Number.isFinite));
+assert.match(final.text,/your country$/i);
+console.log("Worker protocol passed:",lines.length,"frames, 512 features, complete final sentence");

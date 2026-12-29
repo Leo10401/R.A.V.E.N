@@ -1,0 +1,12 @@
+[package]
+name = "voice-os-optimizer"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sysinfo.workspace = true
+voice-os-core = { path = "../core" }
+voice-os-diagram = { path = "../diagram" }

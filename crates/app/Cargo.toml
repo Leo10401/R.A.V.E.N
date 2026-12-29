@@ -1,0 +1,23 @@
+[package]
+name = "voice-os-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+rune = { git = "https://github.com/anomalyco/rune", rev = "fe9b5cfd5409a32d66958d3ecad4645197ae2c75" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+voice-os-controllers = { path = "../controllers" }
+voice-os-core = { path = "../core" }
+voice-os-diagram = { path = "../diagram" }
+voice-os-firewall = { path = "../firewall" }
+voice-os-optimizer = { path = "../optimizer" }
+voice-os-providers = { path = "../providers" }
+voice-os-voice = { path = "../voice" }

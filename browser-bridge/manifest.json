@@ -1,0 +1,1 @@
+﻿{"manifest_version":3,"name":"R.A.V.E.N • Mark controls","version":"1.0","permissions":["activeTab","scripting"],"action":{"default_title":"Mark visible controls for R.A.V.E.N for 60 seconds"},"background":{"service_worker":"mark.js"}}
