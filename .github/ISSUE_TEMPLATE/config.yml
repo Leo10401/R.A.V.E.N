@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability (Private)
+    url: https://github.com/Leo10401/R.A.V.E.N/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.

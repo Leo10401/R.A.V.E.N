@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a crash, audio/STT issue, UI overflow, or desktop safety bug in R.A.V.E.N.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch R.A.V.E.N.exe
+        2. Set Autonomy mode to ...
+        3. Say or type ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, display DPI/monitors, and voice/LLM provider selected.
+      placeholder: "Windows 11 23H2 · 1920x1080 @ 125% · Local Whisper + Gemini 2.5 Flash"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Paste non-sensitive log lines from the Live Logs modal (never paste API keys!).
+    validations:
+      required: false

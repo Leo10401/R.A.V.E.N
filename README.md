@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Leo10401/R.A.V.E.N/actions/workflows/ci.yml"><img src="https://github.com/Leo10401/R.A.V.E.N/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Rust-2021-orange?logo=rust" alt="Rust" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows" alt="Windows" />
   <img src="https://img.shields.io/badge/GPU-0--GPU%20Free%20%7C%20Pro%20GPU-34D399" alt="0-GPU Free or Pro GPU" />
@@ -151,8 +152,15 @@ See [SECURITY.md](SECURITY.md) for security reporting guidelines.
 
 ---
 
+## Roadmap & Help Wanted
+
+R.A.V.E.N is actively looking for Rust, Windows Win32/UIA, audio DSP, and AI agent contributors!
+
+- Browse **[Good First Issues](https://github.com/Leo10401/R.A.V.E.N/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** for quick, self-contained PRs.
+- Browse **[Help Wanted](https://github.com/Leo10401/R.A.V.E.N/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)** for deeper engineering projects (native Win32 `IUIAutomation` COM bindings, WebRTC/SpeexDSP Acoustic Echo Cancellation, mixed-DPI multi-monitor capture).
+
 ## Contributing & License
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
 
 Licensed under the [MIT License](LICENSE).
