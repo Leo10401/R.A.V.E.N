@@ -45,7 +45,7 @@
 Clone the repository and run the desktop installer script in Windows PowerShell. It compiles the optimized release binary (with the embedded multi-resolution R.A.V.E.N icon) and copies `R.A.V.E.N.exe` straight to your Windows Desktop:
 
 ```powershell
-git clone https://github.com/<your-username>/R.A.V.E.N.git
+git clone https://github.com/Leo10401/R.A.V.E.N.git
 cd R.A.V.E.N
 powershell -ExecutionPolicy Bypass -File .\scripts\install-desktop.ps1
 ```
@@ -55,7 +55,7 @@ Double-click **`R.A.V.E.N.exe`** on your Desktop to launch!
 ### Option 2: Manual Build from Source
 
 ```powershell
-git clone https://github.com/<your-username>/R.A.V.E.N.git
+git clone https://github.com/Leo10401/R.A.V.E.N.git
 cd R.A.V.E.N
 cargo build --release -p voice-os-app
 Copy-Item .\target\release\voice-os-app.exe "$env:USERPROFILE\Desktop\R.A.V.E.N.exe"
